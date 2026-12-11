@@ -1,9 +1,14 @@
 import time
-import winsound
+try:
+    import winsound
+except ImportError:  # winsound is Windows-only; elsewhere the cues are silent
+    winsound = None
 
 
 def play_screening_cue() -> None:
     """A quick rhythmic beat while screening is running -- the 'sound texture' for the process itself."""
+    if winsound is None:
+        return
     try:
         for _ in range(2):
             winsound.Beep(500, 90)
@@ -14,6 +19,8 @@ def play_screening_cue() -> None:
 
 def play_result_cue(tier: str) -> None:
     """Distinct tone per match tier -- the substitute for haptic feedback."""
+    if winsound is None:
+        return
     try:
         if tier == "good":
             winsound.Beep(700, 120)
